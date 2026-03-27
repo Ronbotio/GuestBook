@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Mucci a Birthday Message!</title>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: 'Courier New', monospace; text-align: center; padding: 20px; }
+        .box { background: #333; padding: 20px; border-radius: 10px; max-width: 400px; margin: 0 auto; border: 2px solid #ff4757; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: none; box-sizing: border-box; font-family: inherit; }
+        button { background: #ff4757; color: white; width: 100%; padding: 15px; border: none; cursor: pointer; font-weight: bold; font-size: 16px; border-radius: 5px; }
+        button:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+    <h1>🎂 Mucci's 2026 Guestbook</h1>
+    <div class="box">
+        <p>Your message will pop up on her quest page instantly!</p>
+        <input type="text" id="name" placeholder="Your Name (e.g. Ronald)">
+        <textarea id="msg" rows="4" placeholder="Happy Birthday Mucci!"></textarea>
+        <button onclick="send()">SEND MESSAGE 🚀</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script>
+        // Your actual config keys
+        const firebaseConfig = {
+            apiKey: "AIzaSyDK5WU7SoXiHbouOVRcGEIjGZN5GUFk7Oo",
+            authDomain: "mucciquest2026.firebaseapp.com",
+            databaseURL: "https://mucciquest2026-default-rtdb.firebaseio.com",
+            projectId: "mucciquest2026",
+            storageBucket: "mucciquest2026.firebasestorage.app",
+            messagingSenderId: "503797944974",
+            appId: "1:503797944974:web:68925e0b00fe73f19b6fdf",
+            measurementId: "G-LGMD3R1CGE"
+        };
+
+        // Initialize Firebase (Fixed to V8 Style)
+        firebase.initializeApp(firebaseConfig);
+
+        function send() {
+            const name = document.getElementById('name').value;
+            const msg = document.getElementById('msg').value;
+            
+            if(name && msg) {
+                // Using firebase.database() for V8
+                firebase.database().ref('messages').push({
+                    name: name,
+                    msg: msg,
+                    timestamp: Date.now()
+                }).then(() => {
+                    alert("Sent! Mucci just saw it on her screen.");
+                    document.getElementById('msg').value = '';
+                }).catch((error) => {
+                    console.error("Error sending message: ", error);
+                    alert("Error! Check if your Database is in 'Test Mode'.");
+                });
+            } else {
+                alert("Please enter a name and a message!");
+            }
+        }
+    </script>
+</body>
+</html>
